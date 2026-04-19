@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: project-alpha-backend
+    environment:
+      - PROJECT_ALPHA_DB_PATH=/data/project_alpha_api.db
+    volumes:
+      - backend_data:/data
+      - model_store:/app/models
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: project-alpha-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  backend_data:
+  model_store:

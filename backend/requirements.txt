@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+python-multipart
+passlib[bcrypt]
+python-jose[cryptography]
+pandas
+numpy
+scikit-learn
+joblib
+holidays
+openpyxl
